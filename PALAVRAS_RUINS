@@ -1,8 +1,9 @@
 
+
 const PALAVRAS_RUINS = new Set([
   "para",
   "uma",
-  "nós",
+  "nos",
   "que",
   "como",
   "porque",
@@ -17,7 +18,6 @@ const PALAVRAS_RUINS = new Set([
   "muito",
   "gosto",
   "e",
-  "é",
   "de",
   "do",
   "da",
@@ -37,6 +37,7 @@ const PALAVRAS_RUINS = new Set([
   "eu",
   "me",
   "utilizo",
+  "uso",
   "dia",
   "diversas",
   "formas",
@@ -45,7 +46,8 @@ const PALAVRAS_RUINS = new Set([
   "correta",
   "ajuda",
   "fazer",
-  "além",
+  "alem",
   "disso",
-  "muitas"
+  "muitas",
+  "coisas"
 ]);
