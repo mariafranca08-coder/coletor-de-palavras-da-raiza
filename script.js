@@ -3,12 +3,19 @@ const botao = document.querySelector("#botao-palavrachave");
 const campoTexto = document.querySelector("#entrada-de-texto");
 const resultado = document.querySelector("#resultado-palavrachave");
 
-botao.addEventListener("click", function() {
+botao.addEventListener("click", function () {
 
     const texto = campoTexto.value.trim();
 
     if (texto === "") {
         resultado.textContent = "Digite ou cole um texto primeiro.";
+        return;
+    }
+
+    const PALAVRAS_RUINS = window.PALAVRAS_RUINS;
+
+    if (!PALAVRAS_RUINS) {
+        resultado.textContent = "Erro ao carregar a lista de palavras.";
         return;
     }
 
@@ -24,16 +31,17 @@ botao.addEventListener("click", function() {
 
     const frequencias = {};
 
-    palavras.forEach(palavra => {
-        frequencias[palavra] = (frequencias[palavra] || 0) + 1;
-    });
+    for (const palavra of palavras) {
+        frequencias[palavra] =
+            (frequencias[palavra] || 0) + 1;
+    }
 
     const palavrasOrdenadas = Object.entries(frequencias)
         .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
         .slice(0, 10);
 
-    resultado.textContent = palavrasOrdenadas.length > 0
-        ? palavrasOrdenadas.map(item => item[0]).join(", ")
+    resultado.textContent = palavrasOrdenadas.length
+        ? palavrasOrdenadas.map(([palavra]) => palavra).join(", ")
         : "Nenhuma palavra encontrada.";
 
 });
