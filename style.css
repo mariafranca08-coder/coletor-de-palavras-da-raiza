@@ -78,17 +78,24 @@ h1 {
 
 #resultado-palavrachave {
     display: flex;
+    flex-direction: column;
     width: 100%;
     border-radius: 0.625rem;
     align-self: stretch;
     color: var(--cor-destaque);
     font-size: 1.5rem;
     justify-content: center;
+    align-items: center;
     text-align: center;
     margin-bottom: 2rem;
     max-width: 100%;
     max-height: 50vh;
     overflow: auto;
+    gap: 0.5rem;
+}
+
+#resultado-palavrachave p {
+    margin: 0;
 }
 
 @media (max-width: 600px) {
