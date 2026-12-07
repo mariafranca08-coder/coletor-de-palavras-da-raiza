@@ -8,23 +8,21 @@
         const resultado = document.getElementById("resultado-palavrachave");
 
         if (!botao || !campoTexto || !resultado) {
-            console.error("Não foi possível encontrar os elementos do extrator.");
+            console.error("Erro: elementos do extrator não encontrados.");
             return;
         }
 
-        botao.onclick = function () {
+        botao.addEventListener("click", function () {
 
             const texto = campoTexto.value.trim();
 
-            if (!texto) {
+            if (texto === "") {
                 resultado.textContent = "Digite ou cole um texto primeiro.";
                 return;
             }
 
-            const palavrasRuins = window.PALAVRAS_RUINS;
-
-            if (!palavrasRuins || typeof palavrasRuins.has !== "function") {
-                resultado.textContent = "Erro: lista de palavras não carregada.";
+            if (!(window.PALAVRAS_RUINS instanceof Set)) {
+                resultado.textContent = "Erro ao carregar a lista de palavras.";
                 return;
             }
 
@@ -34,18 +32,21 @@
                 .replace(/[\u0300-\u036f]/g, "")
                 .split(/[^a-z]+/)
                 .filter(function (palavra) {
-                    return palavra.length > 2 && !palavrasRuins.has(palavra);
+                    return palavra.length > 2 &&
+                        !window.PALAVRAS_RUINS.has(palavra);
                 });
 
             const frequencias = {};
 
             palavras.forEach(function (palavra) {
-                frequencias[palavra] = (frequencias[palavra] || 0) + 1;
+                frequencias[palavra] =
+                    (frequencias[palavra] || 0) + 1;
             });
 
-            const ordenadas = Object.entries(frequencias)
+            const palavrasOrdenadas = Object.entries(frequencias)
                 .sort(function (a, b) {
-                    return b[1] - a[1] || a[0].localeCompare(b[0]);
+                    return b[1] - a[1] ||
+                        a[0].localeCompare(b[0]);
                 })
                 .slice(0, 10);
 
@@ -55,20 +56,26 @@
             titulo.textContent = "Palavras encontradas:";
             resultado.appendChild(titulo);
 
-            if (ordenadas.length === 0) {
-                resultado.appendChild(
-                    document.createTextNode("Nenhuma palavra encontrada.")
-                );
+            if (palavrasOrdenadas.length === 0) {
+                const mensagem = document.createElement("p");
+                mensagem.textContent = "Nenhuma palavra encontrada.";
+                resultado.appendChild(mensagem);
                 return;
             }
 
-            ordenadas.forEach(function (item) {
+            palavrasOrdenadas.forEach(function ([palavra, quantidade]) {
+
                 const linha = document.createElement("p");
-                linha.textContent = item[0] + " (" + item[1] + " vezes)";
+
+                linha.textContent =
+                    palavra + " (" + quantidade + ")";
+
                 resultado.appendChild(linha);
+
             });
 
-        };
+        });
+
     }
 
     if (document.readyState === "loading") {
