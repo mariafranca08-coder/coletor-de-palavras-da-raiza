@@ -1,87 +1,76 @@
 
-(function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-    function iniciarExtrator() {
+    const botao = document.getElementById("botao-palavrachave");
+    const campoTexto = document.getElementById("entrada-de-texto");
+    const resultado = document.getElementById("resultado-palavrachave");
 
-        const botao = document.getElementById("botao-palavrachave");
-        const campoTexto = document.getElementById("entrada-de-texto");
-        const resultado = document.getElementById("resultado-palavrachave");
+    const PALAVRAS_RUINS = new Set([
+        "para", "uma", "nos", "que", "como", "porque",
+        "meu", "minha", "com", "das", "dos", "ser",
+        "mas", "mim", "muito", "gosto", "e", "de",
+        "do", "da", "a", "o", "os", "as", "um",
+        "em", "no", "na", "por", "quem", "precisa",
+        "mais", "ela", "eu", "me", "utilizo", "uso",
+        "dia", "diversas", "formas", "existe", "maneira",
+        "correta", "ajuda", "fazer", "alem", "disso",
+        "muitas", "coisas"
+    ]);
 
-        if (!botao || !campoTexto || !resultado) {
-            console.error("Erro: elementos do extrator não encontrados.");
+    botao.addEventListener("click", function () {
+
+        const texto = campoTexto.value.trim();
+
+        resultado.replaceChildren();
+
+        if (texto === "") {
+            resultado.textContent = "Digite ou cole um texto primeiro.";
             return;
         }
 
-        botao.addEventListener("click", function () {
-
-            const texto = campoTexto.value.trim();
-
-            if (texto === "") {
-                resultado.textContent = "Digite ou cole um texto primeiro.";
-                return;
-            }
-
-            if (!(window.PALAVRAS_RUINS instanceof Set)) {
-                resultado.textContent = "Erro ao carregar a lista de palavras.";
-                return;
-            }
-
-            const palavras = texto
-                .toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "")
-                .split(/[^a-z]+/)
-                .filter(function (palavra) {
-                    return palavra.length > 2 &&
-                        !window.PALAVRAS_RUINS.has(palavra);
-                });
-
-            const frequencias = {};
-
-            palavras.forEach(function (palavra) {
-                frequencias[palavra] =
-                    (frequencias[palavra] || 0) + 1;
+        const palavras = texto
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .split(/[^a-z]+/)
+            .filter(function (palavra) {
+                return palavra.length > 2 &&
+                    !PALAVRAS_RUINS.has(palavra);
             });
 
-            const palavrasOrdenadas = Object.entries(frequencias)
-                .sort(function (a, b) {
-                    return b[1] - a[1] ||
-                        a[0].localeCompare(b[0]);
-                })
-                .slice(0, 10);
+        const frequencias = {};
 
-            resultado.replaceChildren();
+        palavras.forEach(function (palavra) {
+            frequencias[palavra] =
+                (frequencias[palavra] || 0) + 1;
+        });
 
-            const titulo = document.createElement("h3");
-            titulo.textContent = "Palavras encontradas:";
-            resultado.appendChild(titulo);
+        const palavrasOrdenadas = Object.entries(frequencias)
+            .sort(function (a, b) {
+                return b[1] - a[1] ||
+                    a[0].localeCompare(b[0]);
+            })
+            .slice(0, 10);
 
-            if (palavrasOrdenadas.length === 0) {
-                const mensagem = document.createElement("p");
-                mensagem.textContent = "Nenhuma palavra encontrada.";
-                resultado.appendChild(mensagem);
-                return;
-            }
+        const titulo = document.createElement("h3");
+        titulo.textContent = "Palavras encontradas:";
+        resultado.appendChild(titulo);
 
-            palavrasOrdenadas.forEach(function ([palavra, quantidade]) {
+        if (palavrasOrdenadas.length === 0) {
+            const mensagem = document.createElement("p");
+            mensagem.textContent = "Nenhuma palavra encontrada.";
+            resultado.appendChild(mensagem);
+            return;
+        }
 
-                const linha = document.createElement("p");
+        palavrasOrdenadas.forEach(function ([palavra, quantidade]) {
 
-                linha.textContent =
-                    palavra + " (" + quantidade + ")";
-
-                resultado.appendChild(linha);
-
-            });
+            const linha = document.createElement("p");
+            linha.textContent = palavra + " (" + quantidade + ")";
+            resultado.appendChild(linha);
 
         });
 
-    }
+    });
 
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", iniciarExtrator);
-    } else {
-        iniciarExtrator();
-    }
-
-})();
+});
