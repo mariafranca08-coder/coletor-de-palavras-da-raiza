@@ -1,5 +1,4 @@
 
-
 const PALAVRAS_RUINS = new Set([
   "para",
   "uma",
