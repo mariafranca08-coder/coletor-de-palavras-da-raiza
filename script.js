@@ -1,39 +1,39 @@
 
-import { PALAVRAS_RUINS } from "./palavras%20ruins.js";
-
 const botao = document.querySelector("#botao-palavrachave");
 const campoTexto = document.querySelector("#entrada-de-texto");
 const resultado = document.querySelector("#resultado-palavrachave");
 
-botao.addEventListener("click", () => {
-  const texto = campoTexto.value.trim();
+botao.addEventListener("click", function() {
 
-  if (texto === "") {
-    resultado.textContent = "Digite ou cole um texto primeiro.";
-    return;
-  }
+    const texto = campoTexto.value.trim();
 
-  const palavras = texto
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .split(/[^a-z]+/)
-    .filter(palavra =>
-      palavra.length > 2 &&
-      !PALAVRAS_RUINS.has(palavra)
-    );
+    if (texto === "") {
+        resultado.textContent = "Digite ou cole um texto primeiro.";
+        return;
+    }
 
-  const frequencias = {};
+    const palavras = texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .split(/[^a-z]+/)
+        .filter(palavra =>
+            palavra.length > 2 &&
+            !PALAVRAS_RUINS.has(palavra)
+        );
 
-  for (const palavra of palavras) {
-    frequencias[palavra] = (frequencias[palavra] || 0) + 1;
-  }
+    const frequencias = {};
 
-  const palavrasOrdenadas = Object.entries(frequencias)
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, 10);
+    palavras.forEach(palavra => {
+        frequencias[palavra] = (frequencias[palavra] || 0) + 1;
+    });
 
-  resultado.textContent = palavrasOrdenadas.length
-    ? palavrasOrdenadas.map(([palavra]) => palavra).join(", ")
-    : "Nenhuma palavra encontrada.";
+    const palavrasOrdenadas = Object.entries(frequencias)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .slice(0, 10);
+
+    resultado.textContent = palavrasOrdenadas.length > 0
+        ? palavrasOrdenadas.map(item => item[0]).join(", ")
+        : "Nenhuma palavra encontrada.";
+
 });
