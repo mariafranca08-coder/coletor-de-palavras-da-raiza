@@ -1,4 +1,6 @@
 
+import { PALAVRAS_RUINS } from "./palavras%20ruins.js";
+
 const botao = document.querySelector("#botao-palavrachave");
 const campoTexto = document.querySelector("#entrada-de-texto");
 const resultado = document.querySelector("#resultado-palavrachave");
